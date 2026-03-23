@@ -1,0 +1,100 @@
+$capro-primary: #c04545;
+$capro-primary-light: #E57575;
+$capro-primary-dark: #b84444;
+$capro-secondary: #85bfbf;
+$capro-tertiary: #D4A843;
+$capro-dark: #20242b;
+$capro-grey: #2A2F36;
+$capro-light: #8a8e93;
+$capro-body: #d0d2d4;
+$capro-muted: #9a9da0;
+
+// Dark theme (default)
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.7;
+}
+
+a {
+  transition: color 0.2s ease;
+}
+
+// Navbar
+.navbar {
+  border-bottom: 1px solid rgba(236, 239, 241, 0.12);
+}
+
+.navbar-brand img {
+  max-height: 40px;
+}
+
+// Code blocks
+pre {
+  background-color: $capro-grey;
+  border: 1px solid rgba(236, 239, 241, 0.12);
+  border-radius: 6px;
+}
+
+code {
+  color: $capro-primary-light;
+}
+
+pre code {
+  color: $capro-body;
+}
+
+// Reference page
+.section h2 {
+  border-bottom: 2px solid $capro-primary;
+  padding-bottom: 0.3em;
+}
+
+// Footer
+.footer {
+  background-color: $capro-dark;
+  border-top: 1px solid rgba(236, 239, 241, 0.12);
+}
+
+// Cards and content blocks
+.card {
+  background-color: $capro-grey;
+  border: 1px solid rgba(236, 239, 241, 0.12);
+}
+
+// Sidebar
+.sidebar nav {
+  a {
+    color: $capro-body;
+    &:hover, &.active {
+      color: $capro-secondary;
+    }
+  }
+}
+
+// Headings on reference pages
+.page-header {
+  border-bottom: 2px solid $capro-primary;
+}
+
+// Blockquotes
+blockquote {
+  border-left: 4px solid $capro-secondary;
+  padding-left: 1rem;
+  color: $capro-muted;
+}
+
+// Tables
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: #{rgba($capro-grey, 0.5)};
+  color: $capro-body;
+}
+

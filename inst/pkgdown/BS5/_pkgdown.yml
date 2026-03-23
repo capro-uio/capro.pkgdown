@@ -1,0 +1,31 @@
+template:
+  bootstrap: 5
+  light-switch: false
+  bslib:
+    bg: "#20242b"
+    fg: "#d0d2d4"
+    primary: "#c04545"
+    secondary: "#85bfbf"
+    warning: "#D4A843"
+    link-color: "#85bfbf"
+    code-bg: "#2A2F36"
+    code-color: "#E57575"
+    base_font:
+      google: "Space Grotesk"
+    heading_font:
+      google: "Space Grotesk"
+    code_font:
+      google: "Space Mono"
+    navbar-dark-bg: "#20242b"
+    navbar-dark-color: "#d0d2d4"
+
+navbar:
+  bg: dark
+  structure:
+    left: [intro, reference, articles, tutorials, news]
+    right: [search, github]
+
+footer:
+  structure:
+    left: developed_by
+    right: built_with
