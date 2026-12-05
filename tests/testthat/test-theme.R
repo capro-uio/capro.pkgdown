@@ -45,6 +45,7 @@ describe("CAPRO pkgdown template", {
     ))
     expect_gt(length(colours), 0)
     ratios <- vapply(colours, contrast_ratio, numeric(1), bslib$`code-bg`)
-    expect_true(all(ratios >= 4.5), info = toString(names(ratios[ratios < 4.5])))
+    failing <- names(ratios[ratios < 4.5])
+    expect_true(all(ratios >= 4.5), info = toString(failing))
   })
 })
