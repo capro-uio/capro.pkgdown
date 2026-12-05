@@ -51,8 +51,31 @@ pre code {
   color: $capro-body;
 }
 
-// Reference page
-.section h2 {
+// Brand token colours layered over pkgdown's arrow-dark base
+// All verified WCAG AA (4.5:1) against $capro-grey
+pre code {
+  span.co, span.sc, span.wa { color: #9a9da0; }
+  span.st, span.ss, span.vs { color: #6dbb8a; }
+  span.dv, span.fl, span.bn { color: #d4a843; }
+  span.kw, span.cf { color: #e57575; }
+  span.fu { color: #85bfbf; }
+  span.dt { color: #c9a0dc; }
+  span.op { color: $capro-body; }
+  span.cn { color: #d4a843; }
+  span.al, span.er { color: #e57575; }
+  span.ot { color: #85bfbf; }
+  span.at { color: #85bfbf; }
+  span.va { color: $capro-body; }
+  span.in { color: #9a9da0; }
+
+  a, a.external-link {
+    color: #7db4e0;
+    &:hover { color: #a5cceb; }
+  }
+}
+
+// Reference index section headings
+.ref-index h2 {
   border-bottom: 2px solid $capro-primary;
   padding-bottom: 0.3em;
 }
@@ -79,9 +102,9 @@ pre code {
   }
 }
 
-// Headings on reference pages
+// Headings on reference topic pages
 .page-header {
-  border-bottom: 2px solid $capro-primary;
+  border-bottom: none;
 }
 
 // Blockquotes
