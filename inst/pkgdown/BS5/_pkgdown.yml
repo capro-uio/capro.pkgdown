@@ -12,6 +12,7 @@ template:
     link-color: "#85bfbf"
     code-bg: "#2A2F36"
     code-color: "#E57575"
+    dropdown-link-active-color: "#ffffff"
     base_font:
       google: "Space Grotesk"
     heading_font:
@@ -21,6 +22,10 @@ template:
 
 navbar:
   bg: dark
+  # bslib inverts $black/$white on dark themes, so Bootstrap's dark colour
+  # mode resolves light here: `type: dark` would put #20242B text and a
+  # #BEC1C3 dropdown inside the bar. `light` keeps the root palette.
+  type: light
   structure:
     left: [intro, reference, articles, tutorials, news]
     right: [search, github]

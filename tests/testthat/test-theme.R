@@ -13,6 +13,20 @@ describe("CAPRO pkgdown template", {
     expect_gte(contrast_ratio(bslib$fg, bslib$dark), 4.5)
   })
 
+  it("keeps the navbar out of Bootstrap's inverted dark colour mode", {
+    # `type: dark` scopes the bar to [data-bs-theme=dark], where the inverted
+    # ramp makes --bs-emphasis-color the page background: 1.00:1 nav text and
+    # a light-grey dropdown panel.
+    expect_equal(config$navbar$type, "light")
+  })
+
+  it("meets WCAG AA for the active dropdown item", {
+    expect_gte(
+      contrast_ratio(bslib$`dropdown-link-active-color`, bslib$primary),
+      4.5
+    )
+  })
+
   it("highlights code with a dark syntax theme", {
     expect_match(config$template$theme, "dark$")
   })
