@@ -74,6 +74,33 @@ pre code {
   }
 }
 
+// cli/fansi console output carries the VGA palette as inline styles, which
+// is built for light backgrounds (#0000BB blue is 1.1:1 on $capro-grey).
+$ansi-palette: (
+  "#000000": #9a9da0,
+  "#BB0000": #e57575,
+  "#00BB00": #6dbb8a,
+  "#BBBB00": #d4a843,
+  "#0000BB": #7db4e0,
+  "#BB00BB": #c9a0dc,
+  "#00BBBB": #85bfbf,
+  "#BBBBBB": #d0d2d4,
+  "#555555": #b4b7ba,
+  "#FF5555": #f09a9a,
+  "#55FF55": #8fd4a8,
+  "#FFFF55": #e8c46a,
+  "#5555FF": #a5cceb,
+  "#FF55FF": #dcbfe8,
+  "#55FFFF": #a8d6d6,
+  "#FFFFFF": #ffffff
+);
+
+pre code {
+  @each $vga, $themed in $ansi-palette {
+    [style^="color: #{$vga}" i] { color: $themed !important; }
+  }
+}
+
 // Reference index section headings
 .ref-index h2 {
   border-bottom: 2px solid $capro-primary;

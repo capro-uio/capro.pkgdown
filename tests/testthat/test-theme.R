@@ -48,4 +48,37 @@ describe("CAPRO pkgdown template", {
     failing <- names(ratios[ratios < 4.5])
     expect_true(all(ratios >= 4.5), info = toString(failing))
   })
+
+  it("remaps every VGA console colour to one that meets WCAG AA", {
+    palette_lines <- grep(
+      '^\\s*"#[0-9A-F]{6}": #',
+      template_scss(),
+      value = TRUE
+    )
+    vga <- sub('^\\s*"(#[0-9A-F]{6})".*', "\\1", palette_lines)
+    themed <- sub(".*: (#[0-9a-fA-F]{6}),?$", "\\1", palette_lines)
+    expect_setequal(
+      vga,
+      c(
+        "#000000",
+        "#BB0000",
+        "#00BB00",
+        "#BBBB00",
+        "#0000BB",
+        "#BB00BB",
+        "#00BBBB",
+        "#BBBBBB",
+        "#555555",
+        "#FF5555",
+        "#55FF55",
+        "#FFFF55",
+        "#5555FF",
+        "#FF55FF",
+        "#55FFFF",
+        "#FFFFFF"
+      )
+    )
+    ratios <- vapply(themed, contrast_ratio, numeric(1), bslib$`code-bg`)
+    expect_true(all(ratios >= 4.5), info = toString(vga[ratios < 4.5]))
+  })
 })
